@@ -26,7 +26,7 @@ final class Door
     public static function check(mixed ...$parts): void
     {
         $path = self::clean(...$parts);
-        abort_if($path === ServerFiles::OURS || str_starts_with($path, ServerFiles::OURS.'/'), 403, (string) trans('ext-eggs::settings.closed'));
+        abort_if($path === ServerFiles::OURS || str_starts_with($path, ServerFiles::OURS.'/'), 403, (string) trans('ext-eggs::settings.closed', [], request()->user()?->language));
     }
 
     /** A download is a signed address, which the panel makes without asking any of the actions. */

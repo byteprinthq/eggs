@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Refusals about the closed folder and about a server whose game is changing are in the language of the person
+
 ## 1.0.1
 
 - Somebody who opens the page right after starting the server is told that it runs, and needs the right to stop it. Before, the panel's memory of up to 20 seconds counted

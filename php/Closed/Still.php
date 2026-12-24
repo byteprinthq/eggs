@@ -62,7 +62,7 @@ final class Still
 
     public static function check(Server $server): void
     {
-        throw_if(self::$ours === 0 && Change::runningOn($server) !== null, DisplayException::class, (string) trans('ext-eggs::settings.still'));
+        throw_if(self::$ours === 0 && Change::runningOn($server) !== null, DisplayException::class, (string) trans('ext-eggs::settings.still', [], request()->user()?->language));
     }
 
     public function handle(Request $request, Closure $next): mixed
