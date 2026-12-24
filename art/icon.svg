@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- An egg cut into two halves that slide past each other: one server, two games. -->
-  <path fill="#5b6cff" d="M212 66c0-18-14-28-30-22C108 72 60 180 60 276c0 82 40 142 104 164 24 8 48-6 48-32z"/>
-  <path fill="#ffb84d" d="M300 130c0-18 14-28 30-22 74 28 122 124 122 212 0 78-44 136-108 156-24 8-44-6-44-32z"/>
-  <path fill="#ffffff" d="M150 150c-24 26-40 66-44 104-2 18 24 22 28 4 6-34 18-62 38-86 14-16-8-36-22-22z" opacity=".9"/>
-  <path fill="#d98a1f" d="M400 338c-4 34-20 60-44 76-16 10-4 32 12 24 34-18 58-54 62-98 0-18-28-20-30-2z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><path d="M34 14H90M79 4L91 14L79 24M94 38H38M49 28L37 38L49 48" stroke="#F2AB62" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(0 8)"><path d="M36 54H92C106 54 114 66 118 84S120 116 107 116S92 102 86 98H42C36 102 34 116 21 116S6 102 10 84S22 54 36 54Z" fill="#8E87E0"/><circle cx="38" cy="77" r="10" fill="#575199"/><circle cx="82" cy="83" r="6" fill="#EAE6FC"/><circle cx="96" cy="72" r="6" fill="#F2AB62"/></g></svg>
