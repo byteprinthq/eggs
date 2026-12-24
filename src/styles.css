@@ -1,0 +1,111 @@
+/* Your classes start with eggsx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(eggsx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(eggsx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel's quiet colour is hard to read on its cards. Mixed with the colour of the text it reaches 4.5 to 1, dark and light. */
+.eggsx-root, .eggsx-dialog { --eggsx-quiet: color-mix(in oklab, var(--muted-foreground) 25%, var(--foreground)); }
+.eggsx-quiet, .eggsx-root [data-part='description'], .eggsx-dialog [data-part='description'] { color: var(--eggsx-quiet); }
+.eggsx-error { color: color-mix(in oklab, var(--destructive) 65%, var(--foreground)); }
+
+/* The drawings: one hue for each scene, and one warm light for all. They are pictures, so they look the same in every theme. */
+.eggsx-drawing { --eggsx-hue: 265; background: oklch(0.4 0.06 var(--eggsx-hue)); }
+.eggsx-ink-1 { fill: oklch(0.4 0.06 var(--eggsx-hue)); }
+.eggsx-ink-2 { fill: oklch(0.48 0.075 var(--eggsx-hue)); }
+.eggsx-ink-3 { fill: oklch(0.57 0.09 var(--eggsx-hue)); }
+.eggsx-ink-4 { fill: oklch(0.32 0.05 var(--eggsx-hue)); }
+.eggsx-ink-5 { fill: oklch(0.7 0.1 var(--eggsx-hue)); }
+.eggsx-ink-6 { fill: oklch(0.88 0.085 85); }
+.eggsx-line { fill: none; stroke: oklch(0.88 0.085 85); stroke-width: 3; }
+.eggsx-drawing-hills { --eggsx-hue: 130; }
+.eggsx-drawing-harbour { --eggsx-hue: 215; }
+.eggsx-drawing-forest { --eggsx-hue: 165; }
+.eggsx-drawing-towers { --eggsx-hue: 265; }
+.eggsx-drawing-station { --eggsx-hue: 290; }
+.eggsx-drawing-stadium { --eggsx-hue: 150; }
+.eggsx-drawing-cave { --eggsx-hue: 185; }
+.eggsx-drawing-workshop { --eggsx-hue: 45; }
+.eggsx-drawing-cards { --eggsx-hue: 15; }
+.eggsx-drawing-voice { --eggsx-hue: 325; }
+
+.eggsx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; }
+.eggsx-card { background: var(--card); color: var(--card-foreground); }
+.eggsx-card-body > * + .eggsx-choose { margin-top: auto; }
+.eggsx-card-body > :nth-last-child(2) { margin-bottom: 1rem; }
+.eggsx-drawings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+
+.eggsx-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--muted-foreground); transition: background-color 180ms, transform 180ms; }
+.eggsx-dot-good { background: var(--success); }
+.eggsx-dot-warn { background: var(--warning); }
+.eggsx-dot-bad { background: var(--destructive); }
+.eggsx-dot-now { background: var(--primary); transform: scale(1.35); }
+.eggsx-needs .eggsx-dot, .eggsx-entry .eggsx-dot { position: relative; top: -1px; }
+
+.eggsx-choice { border-color: var(--border); transition: border-color 140ms, transform 140ms, opacity 140ms; }
+.eggsx-choice:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.eggsx-choice:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.eggsx-choice:active:not(.eggsx-choice-off) { transform: scale(0.985); }
+.eggsx-choice-off > :first-of-type { opacity: 0.65; }
+.eggsx-stops { border-color: var(--destructive); }
+.eggsx-found { border-color: var(--warning); }
+
+.eggsx-kind { min-height: 40px; padding-inline: 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; transition: border-color 140ms, transform 140ms; }
+.eggsx-kind:hover { border-color: var(--muted-foreground); }
+.eggsx-kind[aria-pressed='true'] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.eggsx-kind:active { transform: scale(0.97); }
+
+.eggsx-tab { min-height: 40px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--eggsx-quiet); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color 140ms, border-color 140ms; }
+.eggsx-tab:hover { color: var(--foreground); }
+.eggsx-tab[aria-selected='true'] { border-color: var(--primary); color: var(--foreground); }
+.eggsx-tab:focus-visible, .eggsx-kind:focus-visible, .eggsx-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+.eggsx-link { min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; color: var(--foreground); text-decoration: underline; text-decoration-color: var(--muted-foreground); text-underline-offset: 3px; transition: text-decoration-color 140ms; }
+.eggsx-link:hover { text-decoration-color: currentColor; }
+.eggsx-link-inline { display: inline; min-height: 0; padding-block: 10px; }
+summary.eggsx-link { list-style: none; }
+summary.eggsx-link::-webkit-details-marker { display: none; }
+
+.eggsx-bar { background: color-mix(in oklab, var(--foreground) 14%, var(--card)); gap: 2px; }
+.eggsx-bar > span { transition: width 220ms ease-out; }
+.eggsx-bar-now { background: var(--primary); }
+.eggsx-bar-kept { background: oklch(from var(--primary) 0.72 0.12 calc(h + 150)); }
+
+.eggsx-rise { animation: eggsx-rise 180ms ease-out; }
+@keyframes eggsx-rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+    :is(.eggsx-root, .eggsx-root *, [data-ui='dialog']:has(.eggsx-dialog) *) { transition: none !important; }
+    .eggsx-rise { animation: none; }
+    .eggsx-choice, .eggsx-dot, .eggsx-kind, .eggsx-tab, .eggsx-link, .eggsx-bar > span { transition: none; }
+    .eggsx-choice:active:not(.eggsx-choice-off), .eggsx-kind:active { transform: none; }
+}
+
+/* A finger reaches a switch as easily as a button. */
+:is(.eggsx-root, .eggsx-dialog) [role='switch'], .eggsx-dialog [role='checkbox'] { position: relative; }
+:is(.eggsx-root, .eggsx-dialog) [role='switch']::after, .eggsx-dialog [role='checkbox']::after { content: ''; position: absolute; inset: -10px; }
+
+/* Words as they are written: the panel sets its buttons, labels and card titles in capitals. */
+.eggsx-root :is(button, a, label, h2, h3, [data-part], legend),
+[data-ui='dialog']:has(.eggsx-dialog) :is(button, label, [data-part]) { text-transform: none !important; letter-spacing: normal !important; }
+
+/* The close sign stands by itself, without a tile. It has the colour of the dialog, so that what scrolls below does not shine through. */
+[data-ui='dialog']:has(.eggsx-dialog) [data-part='close'] button {
+    min-width: 2.5rem; min-height: 2.5rem; border-color: transparent !important; background: var(--card) !important; box-shadow: none !important; color: var(--muted-foreground); transition: color 140ms;
+}
+[data-ui='dialog']:has(.eggsx-dialog) [data-part='close'] button:hover { color: var(--foreground); }
+
+/* The title stays at the top with the close sign, and what scrolls goes below both. */
+[data-ui='dialog'][data-part='body']:has(.eggsx-dialog) { padding-top: 0; scroll-padding-top: 5.5rem; }
+[data-ui='dialog'][data-part='content']:has(> .eggsx-dialog) { align-self: flex-start; }
+[data-ui='dialog'][data-part='body']:has(.eggsx-dialog) ~ [data-part='close'] { z-index: 2; }
+[data-ui='dialog'][data-part='header']:has(+ .eggsx-dialog) { position: sticky; top: 0; z-index: 1; margin-inline: -4px; padding: 1.5rem 4px 0; background: var(--card); }
+[data-ui='dialog'][data-part='header']:has(+ .eggsx-dialog) [data-part='title'] { padding-inline-end: 2.75rem; overflow-wrap: anywhere; }
+.eggsx-field:has(> .eggsx-error) :is(input, textarea) { border-color: var(--destructive); }
+
+/* The panel lays its dialogs and fields out from left to right. Around Arabic words they run the other way. */
+[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']), .eggsx-root[dir='rtl'] { direction: rtl; text-align: right; }
+[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) :is([data-part='content'], [data-part='heading'], [data-part='title'], .eggsx-dialog) { text-align: right; }
+[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) [data-part='title'] { padding-inline: 0 2.75rem; }
+[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) [data-part='close'] { right: auto; left: 0; }
+:is(.eggsx-root, .eggsx-dialog)[dir='rtl'] [data-ui='select'][data-part='trigger'] { right: auto; left: 0; }
+:is(.eggsx-root, .eggsx-dialog)[dir='rtl'] [data-ui='select'][data-part='input'] { padding-inline: 0.75rem 2.5rem; }

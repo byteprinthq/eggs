@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'still' => 'Le jeu de ce serveur est en cours de changement. Cela fonctionnera de nouveau dès que ce sera terminé.',
+    'removing' => 'Un jeu est en cours de changement, et seule cette extension peut remettre ses fichiers. Sa page dans l’administration indique quand c’est terminé. Retirez-la à ce moment-là.',
+    'per_day' => 'Changements par jour',
+    'per_day_help' => 'Combien de fois le jeu d’un serveur peut changer en 24 heures. 0 : sans limite.',
+    'keep' => 'Jeux gardés par serveur',
+    'keep_help' => 'Ils restent sur le serveur et comptent dans son espace disque. 0 : les fichiers du jeu précédent sont toujours supprimés.',
+    'subusers' => 'Les sous-utilisateurs peuvent changer de jeu',
+    'subusers_help' => 'S’ils en ont le droit. Désactivé : seulement le propriétaire du serveur et les administrateurs.',
+    'minutes' => 'Durée maximale d’installation (minutes)',
+    'minutes_help' => 'Ensuite, le changement est abandonné et le jeu précédent revient.',
+    'ports' => 'On peut demander et rendre des ports ici',
+    'ports_help' => 'Seulement les ports libres du node, sur l’adresse du serveur, dans la limite que vous lui avez donnée.',
+    'range' => 'Ports que l’on peut obtenir',
+    'range_help' => 'Par exemple 25565-25600, 27015. Vide : tous les ports libres.',
+    'over' => 'Un jeu peut dépasser la limite de ports',
+    'over_help' => 'Un serveur reçoit alors les ports prévus pour un jeu même si sa limite est plus basse, tant qu’il a ce jeu.',
+    'rights' => 'Ce que l’on peut faire avec Changer de jeu.',
+    'right_view' => 'Voir les jeux proposés et les changements passés.',
+    'right_switch' => 'Changer de jeu et revenir. Il faut aussi les droits sur les fichiers, le démarrage, la réinstallation, et l’alimentation, les ports ou les sauvegardes si le changement y touche.',
+    'right_delete' => 'Supprimer les jeux gardés. Il faut aussi le droit de supprimer des fichiers.',
+    'closed' => 'Ce dossier appartient à Changer de jeu. Utilisez sa page.',
+];

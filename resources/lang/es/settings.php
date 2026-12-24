@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'still' => 'Se está cambiando el juego de este servidor. Volverá a funcionar en cuanto termine.',
+    'removing' => 'Se está cambiando un juego, y solo esta extensión puede recuperar sus archivos. Su página de administración muestra cuándo termina. Quítala entonces.',
+    'per_day' => 'Cambios al día',
+    'per_day_help' => 'Cuántas veces puede cambiar de juego un servidor en 24 horas. 0: sin límite.',
+    'keep' => 'Juegos guardados por servidor',
+    'keep_help' => 'Se quedan en el servidor y cuentan para su disco. 0: los archivos del juego anterior siempre se borran.',
+    'subusers' => 'Los subusuarios pueden cambiar de juego',
+    'subusers_help' => 'Si tienen el permiso. Desactivado: solo el propietario del servidor y los administradores.',
+    'minutes' => 'Tiempo máximo de instalación (minutos)',
+    'minutes_help' => 'Después se abandona el cambio y vuelve el juego anterior.',
+    'ports' => 'Aquí se pueden pedir y devolver puertos',
+    'ports_help' => 'Solo puertos libres del nodo, en la dirección del servidor y hasta su límite.',
+    'range' => 'Puertos que se pueden dar',
+    'range_help' => 'Por ejemplo 25565-25600, 27015. Vacío: cualquiera libre.',
+    'over' => 'Un juego puede superar el límite de puertos',
+    'over_help' => 'El servidor recibe entonces los puertos indicados para el juego aunque su límite sea menor, mientras tenga ese juego.',
+    'rights' => 'Qué se puede hacer con Cambiar de juego.',
+    'right_view' => 'Ver los juegos disponibles y los cambios hechos.',
+    'right_switch' => 'Cambiar de juego y volver. También hacen falta los permisos de archivos, inicio y reinstalación, y los de energía, puertos o copias cuando el cambio los toque.',
+    'right_delete' => 'Borrar juegos guardados. También hace falta el permiso de borrar archivos.',
+    'closed' => 'Esta carpeta pertenece a Cambiar de juego. Usa su página.',
+];

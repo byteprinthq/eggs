@@ -1,0 +1,22 @@
+{
+  "id": "eggs",
+  "name": "Switch Game",
+  "version": "1.0.1",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Use the same server for another game, and come back to the one before.",
+  "provider": "SwitchGame\\SwitchGameProvider",
+  "autoload": { "SwitchGame\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "eggsx",
+    "views": ["server.conflict"],
+    "screens": [
+      { "id": "main", "area": "server", "path": "game", "when": { "runtime": true }, "permission": ["ext.eggs.view"], "nav": { "label": "Switch Game", "icon": "gamepad-2", "order": 44 } },
+      { "id": "admin", "area": "admin", "path": "games", "nav": { "label": "Switch Game", "icon": "gamepad-2", "order": 56 } }
+    ]
+  }
+}

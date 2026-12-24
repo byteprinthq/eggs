@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'still' => 'The game of this server is being changed. This works again as soon as that is done.',
+    'removing' => 'A game is being changed right now, and only this extension can bring its files back. Its page in the admin area shows when that is done. Remove it then.',
+    'per_day' => 'Changes per day',
+    'per_day_help' => 'How often the game of one server can change within 24 hours. 0: as often as people like.',
+    'keep' => 'Kept games per server',
+    'keep_help' => 'They stay on the server and count towards its disk. 0: files of the game before are always deleted.',
+    'subusers' => 'Subusers can change the game',
+    'subusers_help' => 'If they have the right for it. Switched off: only the owner of the server and administrators.',
+    'minutes' => 'Longest time to install (minutes)',
+    'minutes_help' => 'After this the change is given up and the game before comes back.',
+    'ports' => 'People can get and give back ports here',
+    'ports_help' => 'Only free ports of the node, on the address of the server, up to the port limit you gave it.',
+    'range' => 'Ports people may have',
+    'range_help' => 'For example 25565-25600, 27015. Empty: every free one.',
+    'over' => 'A game may go above the port limit',
+    'over_help' => 'A server then gets the ports you listed for a game even if its own limit is lower, for as long as it has that game.',
+    'rights' => 'What people may do with Switch Game.',
+    'right_view' => 'See which games there are and what was changed.',
+    'right_switch' => 'Change the game and go back. This also needs the rights for files, startup, reinstalling, and for power, ports or backups where the change touches them.',
+    'right_delete' => 'Delete kept games. This also needs the right to delete files.',
+    'closed' => 'This folder belongs to Switch Game. Use its page.',
+];

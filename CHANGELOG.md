@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.1
+
+- Somebody who opens the page right after starting the server is told that it runs, and needs the right to stop it. Before, the panel's memory of up to 20 seconds counted
+- The notice that the licence has to be accepted goes by itself once it was accepted or the server runs
+- Work in the background no longer lets the memory of the panel's queue grow from hour to hour
+- Folders with 50,000 files need half the memory
+- A server that is suspended at the very moment its installation begins stays suspended
+
+## 1.0.0
+
+- An installer that broke off and left nothing is named as such, and the old game is never deleted then
+- A change of game never moves or deletes a folder of another extension, also of ones added later; tests/run.sh runs every test
+- A refused change says how many are allowed and when the next one works
+- Works with Plans: changes per day and kept games per group of eggs
+First version.
+
+- Another game on the same server, with a summary before, steps while it happens, and everything back if one fails
+- Old games are kept in a folder of their own, deleted after a backup, or deleted right away
+- Going back without an installation
+- Ports a game needs come from the free ones and are given back; a page to note, ask for and give back ports
+- Offers of the owner: names, sentences, groups, pictures or ten drawings, smallest sizes, ports, asked and hidden variables, per server or per egg
+- A kept game is compared with a list on the panel before it comes back; what is missing, new or changed is shown and asked for
+- While a game changes, the panel refuses whatever could get in the way, and every step looks again
+- Folders of other extensions stay where they are
+- The owner sees running changes and every kept game with its place; removing leaves nothing on the panel and the kept games on the servers

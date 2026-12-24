@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'still' => 'Das Spiel dieses Servers wird gerade gewechselt. Sobald das fertig ist, geht es wieder.',
+    'removing' => 'Gerade wird ein Spiel gewechselt, und nur diese Erweiterung kann seine Dateien zurückholen. Ihre Seite im Adminbereich zeigt, wann das fertig ist. Entferne sie dann.',
+    'per_day' => 'Wechsel pro Tag',
+    'per_day_help' => 'Wie oft ein Server innerhalb von 24 Stunden das Spiel wechseln kann. 0: beliebig oft.',
+    'keep' => 'Aufgehobene Spiele pro Server',
+    'keep_help' => 'Sie bleiben auf dem Server und zählen zu seinem Speicherplatz. 0: Dateien des vorigen Spiels werden immer gelöscht.',
+    'subusers' => 'Unterbenutzer können das Spiel wechseln',
+    'subusers_help' => 'Wenn sie das Recht dazu haben. Ausgeschaltet: nur der Besitzer des Servers und Administratoren.',
+    'minutes' => 'Längste Zeit zum Installieren (Minuten)',
+    'minutes_help' => 'Danach wird der Wechsel aufgegeben, und das vorige Spiel kommt zurück.',
+    'ports' => 'Ports können hier geholt und zurückgegeben werden',
+    'ports_help' => 'Nur freie Ports der Node auf der Adresse des Servers, bis zu seinem Port-Limit.',
+    'range' => 'Ports, die vergeben werden dürfen',
+    'range_help' => 'Zum Beispiel 25565-25600, 27015. Leer: jeder freie.',
+    'over' => 'Ein Spiel darf über das Port-Limit gehen',
+    'over_help' => 'Ein Server bekommt dann die Ports, die du beim Spiel eingetragen hast, auch wenn sein Limit niedriger ist, solange er dieses Spiel hat.',
+    'rights' => 'Was mit „Spiel wechseln“ erlaubt ist.',
+    'right_view' => 'Sehen, welche Spiele es gibt und was gewechselt wurde.',
+    'right_switch' => 'Das Spiel wechseln und zurückkehren. Dazu braucht es auch die Rechte für Dateien, Start und Neuinstallation sowie für Ein/Aus, Ports oder Backups, wo der Wechsel sie berührt.',
+    'right_delete' => 'Aufgehobene Spiele löschen. Dazu braucht es auch das Recht, Dateien zu löschen.',
+    'closed' => 'Dieser Ordner gehört zu „Spiel wechseln“. Nutze die Seite dafür.',
+];
