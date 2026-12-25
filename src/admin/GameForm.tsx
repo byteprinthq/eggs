@@ -37,7 +37,8 @@ export function GameForm({ game, data, onClose, onChange, onRemoved }: Props) {
     const [draft, setDraft] = useState<Draft>({ shown, name, text, kind, memory, disk, ports, asked, hidden, only, drawing: game.own_drawing });
     const [asking, setAsking] = useState(false);
     const file = useRef<HTMLInputElement>(null);
-    const set = (some: Partial<Draft>) => setDraft((all) => ({ ...all, ...some }));
+    const [touched, setTouched] = useState(false);
+    const set = (some: Partial<Draft>) => (setTouched(true), setDraft((all) => ({ ...all, ...some })));
     const save = useMutation({
         mutationFn: () => admin.save(game.id, draft),
         onSuccess: (next) => {
@@ -65,7 +66,7 @@ export function GameForm({ game, data, onClose, onChange, onRemoved }: Props) {
     if (asking)
         return <Ask title={t('admin.remove_ask', { name: game.called })} text={t('admin.remove_text')} yes={t('admin.remove')} busy={remove.isPending} error={remove.error ? problem(remove.error) : null} onYes={() => remove.mutate()} onClose={() => setAsking(false)} />;
     return (
-        <Dialog open onClose={save.isPending ? () => undefined : onClose} title={game.called}>
+        <Dialog open onClose={save.isPending ? () => undefined : onClose} title={game.called} preventExternalClose={touched}>
             <div dir={dir} className='eggsx-dialog eggsx-form eggsx:flex eggsx:flex-col eggsx:gap-6'>
                 <Switch checked={draft.shown} onChange={(on) => set({ shown: on })} label={t('form.shown')} description={game.missing.length ? t('admin.missing', { names: listed(game.missing, locale) }) : t('form.shown_help')} controlPosition='end' />
 

@@ -10,6 +10,7 @@ import { Outcome, Progress } from './Progress';
 import { Summary } from './Summary';
 import { useWords } from './words';
 import { Yours } from './Yours';
+import { useAddress } from './step';
 
 type Place = 'games' | 'yours' | 'ports';
 
@@ -17,7 +18,7 @@ export default function Page() {
     const { t, silent, dir, problem } = useWords();
     const server = useCurrentServerRequired().attributes;
     const client = useQueryClient();
-    const [place, setPlace] = useState<Place>('games');
+    const [asked, setPlace] = useAddress('tab');
     const [target, setTarget] = useState<Target | null>(null);
     const page = useQuery({
         queryKey: ['eggsx', server.uuid, 'page'],
@@ -44,6 +45,8 @@ export default function Page() {
     }, [over, client, server.uuid]);
 
     const tabs: Tab<Place>[] = [{ id: 'games', name: t('tabs.games') }, { id: 'yours', name: t('tabs.yours'), count: data?.kept.length }, ...(data?.can_ports ? [{ id: 'ports' as const, name: t('tabs.ports') }] : [])];
+
+    const place = tabs.find((one) => one.id === asked)?.id ?? 'games';
 
     return (
         <ServerContentBlock title={t('title')}>

@@ -6,10 +6,12 @@ import { Dot, Empty, Field, Panel, Quiet, Tabs, Trouble, Waiting } from '../part
 import { ago, day, exactly, listed, megabytes, size, useWords } from '../words';
 import { GAMES, admin, type AdminData, type AdminGame } from './api';
 import { GameForm } from './GameForm';
+import { useAddress } from '../step';
 
 export default function Main() {
     const { t, dir } = useWords();
-    const [tab, setTab] = useState<'offers' | 'changes' | 'kept'>('offers');
+    const [asked, setTab] = useAddress('tab');
+    const tab = asked === 'changes' || asked === 'kept' ? asked : 'offers';
     return (
         <PageContentBlock title={t('title')}>
             <div dir={dir} className='eggsx-root eggsx-admin'>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.
+- Changes to a game are no longer lost by the Escape key or a press beside the window.
+- The folders of Terraria, Palworld and Templates are left alone too.
+- Every page of the panel starts faster: the addresses of Switch Game are only read when somebody asks for them
+
 ## 1.0.2
 
 - Refusals about the closed folder and about a server whose game is changing are in the language of the person
