@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SwitchGame;
 
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\User;
@@ -62,6 +63,18 @@ final class Change extends Model
 
         return self::query()->where('server_id', $server->id)->where(fn ($query) => $query->where('moved', true)->orWhereIn('status', ['done', 'running']))->where('created_at', '>', now()->subDay())
             ->latest('created_at')->skip($day - 1)->first()?->created_at?->toImmutable()->addDay()->toIso8601ZuluString();
+    }
+
+    /** False where what is written in the row cannot be read, such as after the key of the panel has changed. The pages leave such a row out. */
+    public function readable(): bool
+    {
+        try {
+            $this->data;
+
+            return true;
+        } catch (DecryptException) {
+            return false;
+        }
     }
 
     public function server(): ?Server

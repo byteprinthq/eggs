@@ -129,7 +129,7 @@ final class AdminController
     /** What is changing now, what did not work and what was done last. */
     public function changes(): JsonResponse
     {
-        $all = Change::query()->orderByRaw("status = 'running' desc")->latest('id')->limit(50)->get();
+        $all = Change::query()->orderByRaw("status = 'running' desc")->latest('id')->limit(50)->get()->filter->readable()->values();
         $servers = Server::query()->whereIn('id', $all->pluck('server_id'))->get(['id', 'name', 'installed_at'])->keyBy('id');
 
         return new JsonResponse(['changes' => $all->map(fn (Change $one): array => $one->shown() + [
@@ -145,6 +145,7 @@ final class AdminController
     public function release(int $change): JsonResponse
     {
         $change = Change::query()->findOrFail($change);
+        abort_unless($change->readable(), 404);
         $server = $change->server();
 
         return $this->answer(function () use ($change, $server): array {
@@ -161,7 +162,7 @@ final class AdminController
     public function kept(): JsonResponse
     {
         $all = Kept::query()->whereIn('state', ['kept', 'coming', 'leaving'])->whereExists(fn ($query) => $query->from('servers')->whereColumn('servers.id', 'eggsx_kept.server_id'))
-            ->whereNotIn('id', Change::query()->where('status', 'running')->where('kind', 'switch')->get()->map(fn (Change $one): int => (int) ($one->data['comes'] ?? 0)))
+            ->whereNotIn('id', Change::query()->where('status', 'running')->where('kind', 'switch')->get()->filter->readable()->map(fn (Change $one): int => (int) ($one->data['comes'] ?? 0)))
             ->orderBy('server_id')->latest('kept_at')->limit(500)->get(['id', 'server_id', 'name', 'folder', 'size', 'kept_at']);
         $servers = Server::query()->with('node:id,name')->whereIn('id', $all->pluck('server_id'))->get(['id', 'name', 'uuid', 'node_id'])->keyBy('id');
 

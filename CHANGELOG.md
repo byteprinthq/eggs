@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- A change of game waits while Templates or Saves are at work on the server
+- A change of game that can no longer be read is left out of the pages, which answered with an error before
+
 ## 1.0.3
 
 - Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.

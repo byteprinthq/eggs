@@ -22,7 +22,7 @@ final readonly class Plan
     /** Where they write down what they do, and the words for work that is going on. */
     private const array OTHERS = [
         'versions_changes' => ['running'], 'worldx_jobs' => ['running'], 'rusttools_wipes' => ['running'], 'impo_imports' => ['running'],
-        'market_changes' => ['running', 'undoing'], 'bakplus_runs' => ['running'],
+        'market_changes' => ['running', 'undoing'], 'bakplus_runs' => ['running'], 'tplx_jobs' => ['running'], 'savex_jobs' => ['running'],
     ];
 
     public function __construct(private ReadsServerState $state) {}

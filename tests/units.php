@@ -2,7 +2,9 @@
 
 // The parts that decide, without a node. Nothing is written for good: the database is rolled back.
 // Usage, inside a panel with the extension: php units.php <name of a server>
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 use Pterodactyl\Models\Allocation;
 use Pterodactyl\Models\Egg;
@@ -120,6 +122,28 @@ $one = Change::query()->create(['server_id' => $server->id, 'user_name' => 'x', 
 $is('one that ended before anything moved does not count', 0, Change::today($server));
 $one->forceFill(['moved' => true])->save();
 $is('one that failed after files moved does', 1, Change::today($server));
+// Other extensions of ours at work: a change of game waits for them.
+foreach (['tplx_jobs' => ['kind' => 'put'], 'savex_jobs' => ['user_name' => 'x', 'kind' => 'copy', 'save' => 'x']] as $table => $own) {
+    if (! Schema::hasTable($table)) { echo "$table was not tried: the extension is not installed\n"; continue; }
+    DB::table($table)->where('server_id', $server->id)->delete();
+    $free = SwitchGame\Plan::busy($server);
+    $job = DB::table($table)->insertGetId($own + ['server_id' => $server->id, 'status' => 'running', 'step' => 'x', 'steps' => '[]', 'data' => '[]', 'created_at' => now(), 'updated_at' => now()]);
+    $at = SwitchGame\Plan::busy($server);
+    DB::table($table)->where('id', $job)->update(['status' => 'done']);
+    $is("waits for $table", [false, true, false], [$free, $at, SwitchGame\Plan::busy($server)]);
+}
+// A row that cannot be read is left out of the pages, and they still answer.
+$of = fn (string $status, $data): int => DB::table('eggsx_changes')->insertGetId(['server_id' => $server->id, 'user_name' => 'x', 'kind' => 'switch', 'files' => 'keep', 'status' => $status, 'step' => 'install', 'steps' => '[]', 'from_name' => 'a', 'to_name' => 'b', 'data' => $data, 'created_at' => now(), 'updated_at' => now()]);
+[$done, $broken, $stuck] = [$of('done', Crypt::encryptString('[]')), $of('done', 'no-cipher'), $of('running', 'no-cipher')];
+$request = Illuminate\Http\Request::create('/');
+$request->setUserResolver(fn () => Pterodactyl\Models\User::query()->where('root_admin', true)->firstOrFail());
+$ask = function (Closure $what): mixed { try { return $what()->getData(true); } catch (Throwable $why) { return $why::class; } };
+$ids = fn (mixed $all): mixed => is_array($all) ? array_values(array_intersect(array_column($all, 'id'), [$done, $broken, $stuck])) : $all;
+$page = $ask(fn () => app(SwitchGame\GameController::class)->page($request, $server->fresh()));
+$is('the page of the server leaves it out', [[$done], null], [$ids($page['history'] ?? $page), $page['running'] ?? null]);
+$list = $ask(fn () => app(SwitchGame\AdminController::class)->changes());
+$is('so does the list of the admin area', [$done], $ids($list['changes'] ?? $list));
+$is('and the list of games that wait answers', true, is_array($ask(fn () => app(SwitchGame\AdminController::class)->kept())));
 $places = array_map(fn (): string => Kept::place('Älter / ../ Spiel'), range(1, 50));
 $is('a place is a folder of ours', 50, count(preg_grep('#^\.games/[a-z0-9-]+-[a-z0-9]{12}$#', $places)));
 $is('and never the same', 50, count(array_unique($places)));

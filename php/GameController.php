@@ -32,8 +32,8 @@ final class GameController
         $kept = Kept::of($server, 'kept', 'leaving')->latest('kept_at')->get();
         $day = Rules::perDay($server);
         $now = Game::query()->with('egg')->where('egg_id', $server->egg_id)->first();
-        $running = Change::runningOn($server);
-        $history = Change::query()->where('server_id', $server->id)->where('status', '!=', 'running')->latest('id')->limit(30)->get();
+        $running = self::seen(Change::runningOn($server));
+        $history = Change::query()->where('server_id', $server->id)->where('status', '!=', 'running')->latest('id')->limit(30)->get()->filter->readable()->values();
         $this->answered($server, $history->first());
 
         return new JsonResponse([
@@ -193,7 +193,13 @@ final class GameController
     {
         $this->allowed($request, $server);
 
-        return $this->answer(fn (): array => self::stop(Change::runningOn($server)));
+        return $this->answer(fn (): array => self::stop(self::seen(Change::runningOn($server))));
+    }
+
+    /** A change to show or to stop: none where its row cannot be read. It still keeps the server busy. */
+    private static function seen(?Change $change): ?Change
+    {
+        return $change?->readable() ? $change : null;
     }
 
     /** Only a wish: the step that is running now reads it before it does the next thing. */
@@ -229,7 +235,7 @@ final class GameController
     {
         [$server, $user] = $this->reach($request, $id);
 
-        return new JsonResponse(['running' => Change::runningOn($server)?->shown(), 'can_switch' => Rules::may($user, $server)]);
+        return new JsonResponse(['running' => self::seen(Change::runningOn($server))?->shown(), 'can_switch' => Rules::may($user, $server)]);
     }
 
     public function cancelRunning(Request $request, string $id): JsonResponse
@@ -237,7 +243,7 @@ final class GameController
         [$server, $user] = $this->reach($request, $id);
         abort_unless(Rules::may($user, $server), 403);
 
-        return $this->answer(fn (): array => self::stop(Change::runningOn($server)));
+        return $this->answer(fn (): array => self::stop(self::seen(Change::runningOn($server))));
     }
 
     /** @return array{Server, User} */
