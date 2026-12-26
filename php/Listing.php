@@ -6,8 +6,10 @@ namespace SwitchGame;
 
 use Generator;
 use JsonException;
+use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Services\Daemon\DaemonConnection;
+use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
 
 /**
  * What stands in a folder a person can fill. The panel's own reading checks every entry with its validator and dies with 20,000 files at the 128 MB
@@ -24,6 +26,25 @@ final class Listing
     public static function of(Server $server, string $folder): array
     {
         return iterator_to_array(self::each($server, $folder), false);
+    }
+
+    /**
+     * The names at the top of a server as its file manager shows them: without our folder, and without those other extensions close, which would
+     * refuse an archive with their folder in it.
+     *
+     * @return list<string>
+     */
+    public static function top(Server $server): array
+    {
+        $light = new class implements ListsDirectories
+        {
+            public function list(Server $server, string $directory = '/'): array
+            {
+                return Listing::of($server, $directory);
+            }
+        };
+
+        return array_column(app(ExtensionActionDecorators::class)->decorate(ListsDirectories::class, $light)->list($server), 'name');
     }
 
     /** One after the other, so that whoever needs only a few of them does not hold them all. @return Generator<int, array{name: string, size: int, modified: string, directory: bool, file: bool, symlink: bool, mode: string, mime: string}> */

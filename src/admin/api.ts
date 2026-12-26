@@ -22,6 +22,7 @@ export interface AdminGame extends Look {
     asked: string[];
     hidden: string[];
     only: number[];
+    install: 'always' | 'never' | 'person';
     /** Values without which it cannot start and nobody is asked for. */
     missing: string[];
     servers: number;
@@ -48,7 +49,7 @@ export interface AdminKept {
     node: string;
 }
 
-export type Draft = Pick<AdminGame, 'shown' | 'name' | 'text' | 'kind' | 'memory' | 'disk' | 'ports' | 'asked' | 'hidden' | 'only'> & { drawing: string | null };
+export type Draft = Pick<AdminGame, 'shown' | 'name' | 'text' | 'kind' | 'memory' | 'disk' | 'ports' | 'asked' | 'hidden' | 'only' | 'install'> & { drawing: string | null };
 
 const base = '/api/admin/extensions/eggs';
 export const admin = {

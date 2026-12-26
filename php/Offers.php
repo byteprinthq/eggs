@@ -25,9 +25,21 @@ final readonly class Offers
         // A list of allowed eggs means the one the owner gave the server as well as the one it has now, else a second change would be a dead end.
         $from = [$server->egg_id, ...Kept::query()->where('server_id', $server->id)->where('origin', true)->pluck('egg_id')->all()];
 
+        // Where the owner keeps the groups apart, a server stays in the group of its game; one without a group stays among those without.
+        $groups = Rules::get('within') ? Game::query()->whereIn('egg_id', $from)->pluck('kind')->map(self::group(...))->whereNotNull()->unique()->all() : null;
+
         return Game::query()->with('egg.variables', 'egg.tags')->where('shown', true)->where('egg_id', '!=', $server->egg_id)->get()
-            ->filter(fn (Game $game): bool => ($own['games'] === [] || in_array($game->id, $own['games'], true)) && ($game->only === [] || array_intersect($game->only, $from) !== []))
+            ->filter(fn (Game $game): bool => ($own['games'] === [] || in_array($game->id, $own['games'], true)) && ($game->only === [] || array_intersect($game->only, $from) !== [])
+                && ($groups === null || ($groups === [] ? self::group($game->kind) === null : in_array(self::group($game->kind), $groups, true))))
             ->sortBy(fn (Game $game): string => mb_strtolower($game->called()))->values()->toBase();
+    }
+
+    /** A group as typed, without the difference of capitals and spaces around. */
+    private static function group(?string $kind): ?string
+    {
+        $kind = mb_strtolower(trim((string) $kind));
+
+        return $kind === '' ? null : $kind;
     }
 
     public function find(Server $server, int $game): Game

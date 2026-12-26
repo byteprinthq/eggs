@@ -22,4 +22,8 @@ return [
     'right_switch' => 'Changer de jeu et revenir. Il faut aussi les droits sur les fichiers, le démarrage, la réinstallation, et l’alimentation, les ports ou les sauvegardes si le changement y touche.',
     'right_delete' => 'Supprimer les jeux gardés. Il faut aussi le droit de supprimer des fichiers.',
     'closed' => 'Ce dossier appartient à Changer de jeu. Utilisez sa page.',
+    'wait' => 'Attente après un changement (minutes)',
+    'wait_help' => 'Combien de temps un serveur attend après un changement avant le suivant. 0 : aucune attente. Une semaine au plus.',
+    'within' => 'Séparer les groupes',
+    'within_help' => 'Un serveur ne peut passer qu’à des jeux du même groupe que son jeu actuel ou d’origine. Un jeu sans groupe ne passe qu’à des jeux sans groupe.',
 ];

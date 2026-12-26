@@ -22,4 +22,8 @@ return [
     'right_switch' => 'Change the game and go back. This also needs the rights for files, startup, reinstalling, and for power, ports or backups where the change touches them.',
     'right_delete' => 'Delete kept games. This also needs the right to delete files.',
     'closed' => 'This folder belongs to Switch Game. Use its page.',
+    'wait' => 'Waiting time after a change (minutes)',
+    'wait_help' => 'How long a server has to wait after a change before the next one. 0: no waiting. At most a week.',
+    'within' => 'Keep the groups apart',
+    'within_help' => 'A server may only switch to games of the same group as the game it has or came with. A game without a group switches only to games without one.',
 ];

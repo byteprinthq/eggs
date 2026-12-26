@@ -22,4 +22,8 @@ return [
     'right_switch' => 'Das Spiel wechseln und zurückkehren. Dazu braucht es auch die Rechte für Dateien, Start und Neuinstallation sowie für Ein/Aus, Ports oder Backups, wo der Wechsel sie berührt.',
     'right_delete' => 'Aufgehobene Spiele löschen. Dazu braucht es auch das Recht, Dateien zu löschen.',
     'closed' => 'Dieser Ordner gehört zu „Spiel wechseln“. Nutze die Seite dafür.',
+    'wait' => 'Wartezeit nach einem Wechsel (Minuten)',
+    'wait_help' => 'Wie lange ein Server nach einem Wechsel bis zum nächsten warten muss. 0: keine Wartezeit. Höchstens eine Woche.',
+    'within' => 'Gruppen getrennt halten',
+    'within_help' => 'Ein Server kann nur zu Spielen derselben Gruppe wechseln wie das Spiel, das er hat oder mitbrachte. Ein Spiel ohne Gruppe wechselt nur zu Spielen ohne Gruppe.',
 ];

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SwitchGame;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
 use Pterodactyl\Models\Server;
@@ -52,6 +53,20 @@ final class Change extends Model
     public static function today(Server $server): int
     {
         return self::query()->where('server_id', $server->id)->where(fn ($query) => $query->where('moved', true)->orWhereIn('status', ['done', 'running']))->where('created_at', '>', now()->subDay())->count();
+    }
+
+    /** Until when the next change of this server waits after the last one; null: it does not. */
+    public static function waits(Server $server): ?string
+    {
+        $minutes = (int) Rules::get('wait');
+        if ($minutes < 1) {
+            return null;
+        }
+        // Counted from the end of the last change that moved something; one that was cancelled before that costs nobody time.
+        $last = self::query()->where('server_id', $server->id)->where(fn ($query) => $query->where('moved', true)->orWhere('status', 'done'))->whereNotNull('finished_at')->max('finished_at');
+        $until = $last === null ? null : CarbonImmutable::parse($last, config('app.timezone'))->addMinutes($minutes);
+
+        return $until !== null && $until->isFuture() ? $until->toIso8601ZuluString() : null;
     }
 
     /** When the next change is possible again for somebody whose number of a day is used up; null while one is left. */

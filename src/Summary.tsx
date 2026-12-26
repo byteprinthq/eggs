@@ -20,6 +20,7 @@ export function Summary({ target, server, onClose, onStarted }: Props) {
     const [sure, setSure] = useState(false);
     const [trust, setTrust] = useState(false);
     const [start, setStart] = useState(true);
+    const [install, setInstall] = useState(true);
     const [image, setImage] = useState<string | null>(null);
     const [values, setValues] = useState<Record<string, string>>({});
     const plan = useQuery({ queryKey: ['eggsx', server, 'plan', target], queryFn: () => api.plan(server, target), gcTime: 0, staleTime: 0, retry: false, refetchOnWindowFocus: false });
@@ -28,7 +29,7 @@ export function Summary({ target, server, onClose, onStarted }: Props) {
     const files = picked ?? (data?.files.keep === null ? 'keep' : null);
     const back = 'kept' in target;
     const go = useMutation({
-        mutationFn: () => api.start(server, target, { files: files!, sure, start: start && !!data?.can_start, ...(trust && data?.found ? { trust: data.found.mark } : {}), ...(back ? {} : { variables: values, ...(image ? { image } : {}) }) }),
+        mutationFn: () => api.start(server, target, { files: files!, sure, start: start && !!data?.can_start, ...(trust && data?.found ? { trust: data.found.mark } : {}), ...(back ? {} : { variables: values, ...(image ? { image } : {}), ...(data?.install === 'person' ? { install } : {}) }) }),
         onSuccess: onStarted,
         // Something in the folder has changed since the summary: it is shown anew and asked for again.
         onError: (error) => {
@@ -155,9 +156,10 @@ export function Summary({ target, server, onClose, onStarted }: Props) {
                                         </Fact>
                                     )}
                                     <Fact name={t('plan.server')}>
-                                        {t(data.running ? 'plan.stops' : 'plan.is_off')} {t(back ? 'plan.quick' : 'plan.installs')}
+                                        {t(data.running ? 'plan.stops' : 'plan.is_off')} {t(back ? 'plan.quick' : data.install === 'never' || (data.install === 'person' && !install) ? 'plan.no_install' : 'plan.installs')}
                                     </Fact>
                                 </dl>
+                                {!back && data.install === 'person' && <Switch className='eggsx-start' checked={install} disabled={busy} onChange={setInstall} label={t('plan.install')} description={t('plan.install_about')} controlPosition='end' />}
                                 {data.can_start && <Switch className='eggsx-start' checked={start} disabled={busy} onChange={setStart} label={t('plan.start')} controlPosition='end' />}
                                 {go.error && (
                                     <p role='alert' className='eggsx-error eggsx:text-sm'>
@@ -191,7 +193,7 @@ function Stops({ plan }: { plan: Plan }) {
             <p className='eggsx:font-medium'>{t('plan.stopped')}</p>
             <ul className='eggsx:mt-1 eggsx:space-y-1 eggsx:text-sm'>
                 {plan.stops.map((stop) => (
-                    <li key={stop}>{t(`stops.${stop}`, { count: plan.per_day, when: clock(plan.again, locale) })}</li>
+                    <li key={stop}>{t(`stops.${stop}`, { count: plan.per_day, when: clock(stop === 'wait' ? plan.wait : plan.again, locale) })}</li>
                 ))}
                 {plan.rights.length > 0 && <li>{t('plan.rights', { rights: listed(plan.rights.map((right) => t(`rights.${right.replace(/[.-]/g, '_')}`)), locale) })}</li>}
                 {none && [...new Set(Object.values(plan.files))].map((why) => <li key={why}>{t(`files.why_${why}`, { count: plan.keep })}</li>)}

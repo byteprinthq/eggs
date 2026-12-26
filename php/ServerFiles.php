@@ -17,7 +17,7 @@ final class ServerFiles
     public const string OURS = '.games';
 
     /** Folders in which other extensions keep things of the server. They have pages and rights of their own, so they stay where they are. */
-    private const array THEIRS = ['.appsx', '.arktools', '.backups-plus', '.cfxtools', '.market', '.network', '.rusttools', '.palworld', '.saves', '.templates', '.terraria', '.trash', '.versions', '.worlds', '.zomboidtools'];
+    private const array THEIRS = ['.appsx', '.arktools', '.backups-plus', '.cfxtools', '.factorio', '.market', '.network', '.rusttools', '.palworld', '.saves', '.templates', '.terraria', '.trash', '.versions', '.worlds', '.zomboidtools'];
 
     /** Programs have folders of these names themselves ("config" holds the saved games of many): an extension of such a name keeps nothing by it. */
     private const array PROGRAMS = ['cache', 'config', 'local', 'node', 'steam'];

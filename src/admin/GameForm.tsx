@@ -33,8 +33,8 @@ function mistakes(draft: Draft, t: ReturnType<typeof useWords>['t'], locale: str
 
 export function GameForm({ game, data, onClose, onChange, onRemoved }: Props) {
     const { t, dir, locale, problem } = useWords();
-    const { shown, name, text, kind, memory, disk, ports, asked, hidden, only } = game;
-    const [draft, setDraft] = useState<Draft>({ shown, name, text, kind, memory, disk, ports, asked, hidden, only, drawing: game.own_drawing });
+    const { shown, name, text, kind, memory, disk, ports, asked, hidden, only, install } = game;
+    const [draft, setDraft] = useState<Draft>({ shown, name, text, kind, memory, disk, ports, asked, hidden, only, install, drawing: game.own_drawing });
     const [asking, setAsking] = useState(false);
     const file = useRef<HTMLInputElement>(null);
     const [touched, setTouched] = useState(false);
@@ -156,6 +156,9 @@ export function GameForm({ game, data, onClose, onChange, onRemoved }: Props) {
                             </Field>
                         </>
                     )}
+                    <Field label={t('form.install')} help={t('form.install_help')}>
+                        {(id, said) => <Select id={id} aria-describedby={said} value={draft.install} options={(['always', 'never', 'person'] as const).map((value) => ({ value, label: t(`form.install_${value}`) }))} onChange={(next) => set({ install: next as Draft['install'] })} />}
+                    </Field>
                     <Field label={t('form.only')} help={t('form.only_help')} error={wrong['only']}>
                         {(id, said) => <Select id={id} multiple aria-describedby={said} value={draft.only} options={data.eggs.filter((egg) => egg.id !== game.egg.id).map((egg) => ({ value: egg.id, label: egg.name }))} onChange={(next) => set({ only: next.map(Number) })} />}
                     </Field>

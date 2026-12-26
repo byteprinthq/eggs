@@ -76,6 +76,9 @@ return [
         'disk_unknown' => 'not known yet',
         'schedules_text_one' => ':count schedule keeps running. Check whether it suits the new game.',
         'schedules_text' => ':count schedules keep running. Check whether they suit the new game.',
+        'install' => 'Run the install script',
+        'install_about' => 'Fetches the files of the game. Leave it on unless you know the game does without.',
+        'no_install' => 'The install script does not run: it begins with an empty folder.',
     ],
     'files' => [
         'title' => 'Files, worlds and saves of :name',
@@ -202,6 +205,7 @@ return [
         'picture_type' => 'Only PNG, JPEG or WebP pictures up to 5 MB.',
         'picture_size' => 'Choose a picture that is at least 80 by 45 pixels and at most 12 megapixels.',
         'picture_bad' => 'This picture could not be read.',
+        'wait' => 'The game was changed a short while ago. The next change works on :when.',
     ],
     'found' => [
         'title' => 'Files of this game were changed while it was waiting',
@@ -343,6 +347,11 @@ return [
         'only' => 'Only for servers that come from',
         'only_help' => 'The egg a server came with counts, and the one it has now. Empty: from any.',
         'save' => 'Save',
+        'install' => 'Install script on a change to this game',
+        'install_help' => 'Without it the server folder stays empty after a new game unless the game fetches its files itself when it starts.',
+        'install_always' => 'Always runs',
+        'install_never' => 'Never runs',
+        'install_person' => 'The person decides',
     ],
     'wrong' => [
         'number' => 'A whole number from 0 to :max.',

@@ -20,6 +20,11 @@ A page "Switch Game" on every server:
 - **Your games**: what waits on this server, with size and date. Going back needs no installation. The bar shows how much of the disk they use.
 - **Ports**: a game gets the extra ports it needs from the free ones of the node, and they are given back afterwards. People can note what a port is for, ask
   for one more, wish for a number and give one back.
+- **The install script, per game**: it always runs, never runs, or the person decides. Without it the server folder stays empty unless the game fetches
+  its files itself at start.
+- **Groups kept apart**, if you want: a server then only changes to games of the group of the game it has or came with. A game can also be limited to
+  servers coming from certain eggs, and switching can be off for one server (on that server in the admin area).
+- **A waiting time** between two changes, if you set one.
 - **A history** of what was changed, when and by whom. It is in the activity log of the server too.
 
 If the extension [Versions](https://github.com/byteprinthq/versions) is installed and somebody chooses another edition of the same game, the page points
@@ -75,6 +80,14 @@ All changes over all servers.
 
 ![The changes over all servers](art/changes.webp)
 
+### Rules for a change
+
+For each game whether its install script runs, and in the settings a waiting time between two changes and groups that are kept apart.
+
+![The dialog of a change with the choice about the install script](art/change.webp)
+
+![The dialog that says when the next change works](art/wait.webp)
+
 ### In Arabic and on a phone
 
 <img src="art/arabic.webp" width="66%" alt="The page Switch Game in Arabic, from right to left"> <img src="art/phone.webp" width="26%" alt="The page on a phone">
@@ -119,6 +132,8 @@ Admin, Extensions, Switch Game:
 | Setting | At the start | |
 | --- | --- | --- |
 | Changes per day | 5 | For one server, within 24 hours. One that failed counts too, once files had moved. 0: as often as people like |
+| Waiting time after a change | 0 | Minutes a server waits after a change before the next one, at most a week |
+| Keep the groups apart | off | On: a server only changes to games of its own group |
 | Kept games per server | 3 | They count towards the disk. 0: old files are always deleted |
 | Subusers can change the game | on | If they have the right. Off: only the owner of the server and administrators |
 | Longest time to install | 60 minutes | After this the change is given up |

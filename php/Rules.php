@@ -12,7 +12,7 @@ use Pterodactyl\Services\Extensions\ExtensionSettings;
 /** What the owner has settled. Read fresh every time: the queue worker lives longer than a setting. */
 final class Rules
 {
-    private const array DEFAULTS = ['per_day' => 5, 'keep' => 3, 'subusers' => true, 'ports' => true, 'range' => '', 'over' => false, 'minutes' => 60];
+    private const array DEFAULTS = ['per_day' => 5, 'keep' => 3, 'subusers' => true, 'ports' => true, 'range' => '', 'over' => false, 'minutes' => 60, 'wait' => 0, 'within' => false];
 
     /** @return list<Setting> */
     public static function form(): array
@@ -21,6 +21,8 @@ final class Rules
 
         return [
             Setting::make('per_day', 'per_day', self::DEFAULTS['per_day'], ['integer', 'between:0,100'])->field('number')->label($say('per_day'))->help($say('per_day_help')),
+            Setting::make('wait', 'wait', self::DEFAULTS['wait'], ['integer', 'between:0,10080'])->field('number')->label($say('wait'))->help($say('wait_help')),
+            Setting::make('within', 'within', self::DEFAULTS['within'], ['boolean'])->field('toggle')->label($say('within'))->help($say('within_help')),
             Setting::make('keep', 'keep', self::DEFAULTS['keep'], ['integer', 'between:0,50'])->field('number')->label($say('keep'))->help($say('keep_help')),
             Setting::make('subusers', 'subusers', self::DEFAULTS['subusers'], ['boolean'])->field('toggle')->label($say('subusers'))->help($say('subusers_help')),
             Setting::make('minutes', 'minutes', self::DEFAULTS['minutes'], ['integer', 'between:5,720'])->field('number')->label($say('minutes'))->help($say('minutes_help')),

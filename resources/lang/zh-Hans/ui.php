@@ -73,6 +73,9 @@ return [
         'replaced_startup' => '启动命令采用现在提供的版本。',
         'disk_unknown' => '尚不清楚',
         'schedules_text' => ':count 个计划任务会继续运行，请确认它们适合新游戏。',
+        'install' => '运行安装脚本',
+        'install_about' => '下载游戏文件。除非确定游戏不需要，否则请保持开启。',
+        'no_install' => '不运行安装脚本：服务器将从空文件夹开始。',
     ],
     'files' => [
         'title' => ':name 的文件、世界和存档',
@@ -198,6 +201,7 @@ return [
         'picture_type' => '仅限不超过 5 MB 的 PNG、JPEG 或 WebP 图片。',
         'picture_size' => '请选择至少 80×45 像素、最多 1200 万像素的图片。',
         'picture_bad' => '无法读取此图片。',
+        'wait' => '游戏刚刚切换过。下次可在 :when 切换。',
     ],
     'found' => [
         'title' => '这款游戏保留期间有文件被改动',
@@ -335,6 +339,11 @@ return [
         'only' => '仅限来自以下 egg 的服务器',
         'only_help' => '服务器最初的 egg 和当前的 egg 都算。留空表示不限。',
         'save' => '保存',
+        'install' => '切换到此游戏时的安装脚本',
+        'install_help' => '不运行时，新游戏的服务器文件夹保持为空，除非游戏启动时自行下载文件。',
+        'install_always' => '始终运行',
+        'install_never' => '从不运行',
+        'install_person' => '由用户决定',
     ],
     'wrong' => [
         'number' => '0 到 :max 之间的整数。',

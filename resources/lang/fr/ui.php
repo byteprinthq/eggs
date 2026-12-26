@@ -76,6 +76,9 @@ return [
         'disk_unknown' => 'pas encore connu',
         'schedules_text_one' => ':count tâche planifiée continue. Vérifiez qu’elle convient au nouveau jeu.',
         'schedules_text' => ':count tâches planifiées continuent. Vérifiez qu’elles conviennent au nouveau jeu.',
+        'install' => 'Exécuter le script d’installation',
+        'install_about' => 'Récupère les fichiers du jeu. Laissez-le activé sauf si vous savez que le jeu s’en passe.',
+        'no_install' => 'Le script d’installation ne s’exécute pas : le serveur démarre avec un dossier vide.',
     ],
     'files' => [
         'title' => 'Fichiers, mondes et sauvegardes de :name',
@@ -202,6 +205,7 @@ return [
         'picture_type' => 'Uniquement des images PNG, JPEG ou WebP jusqu’à 5 Mo.',
         'picture_size' => 'Choisissez une image d’au moins 80 sur 45 pixels et d’au plus 12 mégapixels.',
         'picture_bad' => 'Cette image n’a pas pu être lue.',
+        'wait' => 'Le jeu a été changé récemment. Le prochain changement sera possible le :when.',
     ],
     'found' => [
         'title' => 'Des fichiers de ce jeu ont changé pendant qu’il attendait',
@@ -343,6 +347,11 @@ return [
         'only' => 'Seulement pour les serveurs venant de',
         'only_help' => 'L’egg d’origine et l’egg actuel comptent. Vide : depuis n’importe lequel.',
         'save' => 'Enregistrer',
+        'install' => 'Script d’installation au passage à ce jeu',
+        'install_help' => 'Sans lui, le dossier du serveur reste vide après un nouveau jeu, sauf si le jeu télécharge ses fichiers au démarrage.',
+        'install_always' => 'S’exécute toujours',
+        'install_never' => 'Ne s’exécute jamais',
+        'install_person' => 'La personne décide',
     ],
     'wrong' => [
         'number' => 'Un nombre entier de 0 à :max.',

@@ -22,4 +22,8 @@ return [
     'right_switch' => 'Cambiar de juego y volver. También hacen falta los permisos de archivos, inicio y reinstalación, y los de energía, puertos o copias cuando el cambio los toque.',
     'right_delete' => 'Borrar juegos guardados. También hace falta el permiso de borrar archivos.',
     'closed' => 'Esta carpeta pertenece a Cambiar de juego. Usa su página.',
+    'wait' => 'Espera después de un cambio (minutos)',
+    'wait_help' => 'Cuánto debe esperar un servidor tras un cambio antes del siguiente. 0: sin espera. Una semana como máximo.',
+    'within' => 'Mantener separados los grupos',
+    'within_help' => 'Un servidor solo puede cambiar a juegos del mismo grupo que el que tiene o con el que vino. Un juego sin grupo solo cambia a juegos sin grupo.',
 ];

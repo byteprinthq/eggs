@@ -66,6 +66,8 @@ final class AdminController
             'hidden.*' => [Rule::in($names)],
             'only' => ['present', 'array', 'list'],
             'only.*' => ['integer', Rule::exists('eggs', 'id')],
+            // A page from before the update does not send it: then it stays as it is.
+            'install' => ['sometimes', Rule::in(['always', 'never', 'person'])],
         ]);
         foreach (['name', 'text', 'kind'] as $key) {
             $input[$key] = trim((string) ($input[$key] ?? '')) ?: null;
@@ -192,6 +194,6 @@ final class AdminController
                 'key' => $one->env_variable, 'name' => $one->name, 'open' => $one->user_viewable && $one->user_editable,
             ])->all(),
             'own_drawing' => $game->drawing,
-        ] + $game->look(true) + $game->only(['shown', 'name', 'text', 'kind', 'memory', 'disk', 'ports', 'asked', 'hidden']) + ['only' => $game->getAttribute('only')];
+        ] + $game->look(true) + $game->only(['shown', 'name', 'text', 'kind', 'memory', 'disk', 'ports', 'asked', 'hidden', 'install']) + ['only' => $game->getAttribute('only')];
     }
 }

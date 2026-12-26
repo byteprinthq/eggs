@@ -111,6 +111,7 @@ final class GameController
             'files' => ['required', Rule::in(['keep', 'backup', 'empty'])],
             'sure' => ['boolean', Rule::requiredIf($request->input('files') === 'empty')],
             'start' => ['boolean'],
+            'install' => ['boolean'],
             'image' => ['nullable', 'string', 'max:191'],
             'variables' => ['nullable', 'array', 'max:200'],
             'variables.*' => ['nullable', 'string', 'max:2000'],
@@ -123,7 +124,7 @@ final class GameController
             $kept = isset($input['kept']) ? $this->kept($server, $input['kept']) : null;
             $game = $kept === null ? $this->offers->find($server, $input['game']) : null;
             $plan = $kept === null ? $this->plan->switch($server, $user, $game) : $this->plan->back($server, $user, $kept);
-            throw_if($plan['stops'] !== [], Refused::class, $plan['stops'][0] ?? '', ['count' => Rules::perDay($server), 'when' => Change::again($server, Rules::perDay($server))]);
+            throw_if($plan['stops'] !== [], Refused::class, $plan['stops'][0] ?? '', ['count' => Rules::perDay($server), 'when' => ($plan['stops'][0] ?? '') === 'wait' ? $plan['wait'] : Change::again($server, Rules::perDay($server))]);
             abort_if($plan['rights'] !== [], 403);
             $why = $plan['files'][$input['files']];
             abort_if($why === 'right', 403);
@@ -150,12 +151,20 @@ final class GameController
                 ];
             }
             $start = ($input['start'] ?? true) && $plan['can_start'];
-            $steps = [...($kept === null ? [] : ['check']), 'stop', ...($input['files'] === 'backup' ? ['backup'] : []), 'away', 'change', $kept === null ? 'install' : 'bring', 'settle', ...($start ? ['start'] : [])];
+            // Whether the script of the egg runs is the owner's to say for each game; only where they leave it open does the person.
+            $install = $game === null ? false : match ($game->install) {
+                'never' => false,
+                'person' => (bool) ($input['install'] ?? true),
+                default => true,
+            };
+            $steps = [...($kept === null ? [] : ['check']), 'stop', ...($input['files'] === 'backup' ? ['backup'] : []), 'away', 'change', ...($kept === null ? ($install ? ['install'] : []) : ['bring']), 'settle', ...($start ? ['start'] : [])];
 
             $change = DB::transaction(function () use ($user, $server, $kept, $game, $input, $plan, $needs, $to, $steps, $start): Change {
                 // Two people pressing at the same time: the second one sees the change of the first.
                 Server::query()->whereKey($server->id)->lockForUpdate()->first();
                 throw_if(Change::runningOn($server) !== null || $server->fresh()?->status !== null, Refused::class, 'busy');
+                $until = Change::waits($server);
+                throw_if($until !== null, Refused::class, 'wait', ['when' => $until]);
                 // Counted again under the lock, so that two at once cannot pass the number of a day.
                 $day = Rules::perDay($server);
                 throw_if($day > 0 && Change::today($server) >= $day, Refused::class, 'today', ['count' => $day, 'when' => Change::again($server, $day)]);

@@ -27,6 +27,7 @@ use Pterodactyl\Models\Egg;
  * @property list<string> $asked variables that stand in the form
  * @property list<string> $hidden variables nobody is told about
  * @property list<int> $only eggs a server has to come from; empty: any
+ * @property string $install whether the install script runs on a change to it: always, never or person (who changes it decides)
  */
 final class Game extends Model
 {
@@ -36,7 +37,7 @@ final class Game extends Model
 
     protected $guarded = [];
 
-    protected $attributes = ['shown' => false, 'memory' => 0, 'disk' => 0, 'ports' => '[]', 'asked' => '[]', 'hidden' => '[]', 'only' => '[]'];
+    protected $attributes = ['shown' => false, 'memory' => 0, 'disk' => 0, 'ports' => '[]', 'asked' => '[]', 'hidden' => '[]', 'only' => '[]', 'install' => 'always'];
 
     protected function casts(): array
     {

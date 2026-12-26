@@ -76,6 +76,9 @@ return [
         'disk_unknown' => 'aún no se sabe',
         'schedules_text_one' => ':count tarea programada sigue activa. Comprueba que encaje con el juego nuevo.',
         'schedules_text' => ':count tareas programadas siguen activas. Comprueba que encajen con el juego nuevo.',
+        'install' => 'Ejecutar el script de instalación',
+        'install_about' => 'Descarga los archivos del juego. Déjalo activado salvo que sepas que el juego no lo necesita.',
+        'no_install' => 'El script de instalación no se ejecuta: el servidor empieza con una carpeta vacía.',
     ],
     'files' => [
         'title' => 'Archivos, mundos y partidas de :name',
@@ -202,6 +205,7 @@ return [
         'picture_type' => 'Solo imágenes PNG, JPEG o WebP de hasta 5 MB.',
         'picture_size' => 'Elige una imagen de al menos 80 por 45 píxeles y como mucho 12 megapíxeles.',
         'picture_bad' => 'No se pudo leer esta imagen.',
+        'wait' => 'El juego se cambió hace poco. El siguiente cambio será posible el :when.',
     ],
     'found' => [
         'title' => 'Se cambiaron archivos de este juego mientras esperaba',
@@ -343,6 +347,11 @@ return [
         'only' => 'Solo para servidores que vienen de',
         'only_help' => 'Cuenta el egg original y el actual. Vacío: desde cualquiera.',
         'save' => 'Guardar',
+        'install' => 'Script de instalación al cambiar a este juego',
+        'install_help' => 'Sin él, la carpeta del servidor queda vacía con un juego nuevo, salvo que el juego descargue sus archivos al arrancar.',
+        'install_always' => 'Se ejecuta siempre',
+        'install_never' => 'No se ejecuta nunca',
+        'install_person' => 'La persona decide',
     ],
     'wrong' => [
         'number' => 'Un número entero de 0 a :max.',

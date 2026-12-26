@@ -176,6 +176,60 @@ $fact('it is free and has no note', [null, null], [$new->fresh()->server_id, $ne
 $server->forceFill(['allocation_limit' => $server->allocations()->count()])->save();
 $see('above the limit', '4', $ask($admin, 'POST', '/ports', []));
 
+// Whether the install script runs, groups that are kept apart and the waiting time.
+$start = function (array $more = []) use ($ask, $admin, $wish, $server, &$last): array {
+    Change::query()->where('server_id', $server->id)->delete();
+    Kept::query()->where('server_id', $server->id)->delete();
+    $ask($admin, 'POST', '/changes', $more + $wish);
+
+    return Change::query()->where('server_id', $server->id)->latest('id')->first()?->steps ?? [];
+};
+$fact('the install script runs as before', true, in_array('install', $start(), true));
+$see('a wrong choice', '422', $ask($admin, 'PUT', "$offers/games/$game->id", ['install' => 'sometimes'] + $form));
+$see('never', '200', $ask($admin, 'PUT', "$offers/games/$game->id", ['install' => 'never'] + $form));
+$see('a page from before the update keeps it', '200', $ask($admin, 'PUT', "$offers/games/$game->id", $form));
+$fact('kept', 'never', $game->fresh()->install);
+$fact('never: not run, whatever is asked', false, in_array('install', $start(['install' => true]), true));
+$game->fresh()->forceFill(['install' => 'person'])->save();
+$fact('the person says no', false, in_array('install', $start(['install' => false]), true));
+$fact('the person says nothing: it runs', true, in_array('install', $start(), true));
+$game->fresh()->forceFill(['install' => 'always'])->save();
+$fact('always: the person cannot leave it out', true, in_array('install', $start(['install' => false]), true));
+Change::query()->where('server_id', $server->id)->delete();
+Kept::query()->where('server_id', $server->id)->delete();
+
+$settings = new \Pterodactyl\Services\Extensions\ExtensionSettings('eggs');
+$offered = function () use ($ask, $admin, $game, &$last): bool {
+    $ask($admin, 'GET', '/');
+
+    return in_array($game->id, array_column($last['games'], 'id'), true);
+};
+$settings->set('within', true);
+$fact('a server without a group does not enter one', false, $offered());
+$game->fresh()->forceFill(['kind' => null])->save();
+$fact('a game without a group is there', true, $offered());
+$own = Game::query()->firstOrCreate(['egg_id' => $server->egg_id]);
+$own->forceFill(['kind' => ' racing'])->save();
+$fact('a server with a group stays in it', false, $offered());
+$game->fresh()->forceFill(['kind' => 'Racing'])->save();
+$fact('the same group, however it is typed', true, $offered());
+$settings->forget('within');
+$own->delete();
+
+$settings->set('wait', 60);
+$done = Change::query()->create(['server_id' => $server->id, 'user_name' => 'x', 'kind' => 'switch', 'files' => 'keep', 'status' => 'done', 'moved' => true, 'steps' => [], 'step' => 'start', 'from_name' => 'a', 'to_name' => 'b', 'data' => [], 'finished_at' => now()->subMinutes(5)]);
+$see('planning while it waits', '200', $ask($admin, 'POST', '/plan', $wish));
+$fact('says that it waits, and until when', [true, true], [in_array('wait', $last['stops'], true), is_string($last['wait'])]);
+$see('starting while it waits', '4', $ask($admin, 'POST', '/changes', $wish));
+$fact('because of the waiting', 'wait', $last['stop'] ?? null);
+$done->forceFill(['finished_at' => now()->subMinutes(61)])->save();
+$fact('the time is over', true, Change::waits($server) === null);
+$done->forceFill(['finished_at' => now(), 'status' => 'cancelled', 'moved' => false])->save();
+$fact('a change that moved nothing costs no time', true, Change::waits($server) === null);
+$settings->forget('wait');
+Change::query()->where('server_id', $server->id)->delete();
+Kept::query()->where('server_id', $server->id)->delete();
+
 // A change that runs.
 $see('start', '200', $ask($admin, 'POST', '/changes', $wish));
 $change = Change::runningOn($server);

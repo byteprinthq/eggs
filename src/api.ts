@@ -121,6 +121,10 @@ export interface Plan {
     variables: Variable[];
     same: boolean;
     memory: number;
+    /** until when the server waits after its last change */
+    wait: string | null;
+    /** only on a change to a new game */
+    install?: 'always' | 'never' | 'person';
     stops: string[];
     per_day: number;
     again: string | null;
@@ -133,6 +137,8 @@ export interface Wish {
     files: Files;
     sure: boolean;
     start: boolean;
+    /** only where the owner leaves the install script to the person */
+    install?: boolean;
     trust?: string;
     image?: string;
     variables?: Record<string, string>;

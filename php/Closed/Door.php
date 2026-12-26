@@ -75,7 +75,7 @@ final class Door
                     array_walk($files, fn (mixed $file) => Door::check($root, $file));
                     // The whole server in one archive has the folder in it, so its files are named one by one.
                     if (array_any($files, fn (mixed $file): bool => Door::clean($root, $file) === '')) {
-                        [$root, $files] = ['/', array_column(\SwitchGame\Listing::of($server, '/'), 'name')];
+                        [$root, $files] = ['/', \SwitchGame\Listing::top($server)];
                     }
 
                     return $this->inner->compress($server, $root, $files);

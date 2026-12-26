@@ -22,7 +22,7 @@ final readonly class Plan
     /** Where they write down what they do, and the words for work that is going on. */
     private const array OTHERS = [
         'versions_changes' => ['running'], 'worldx_jobs' => ['running'], 'rusttools_wipes' => ['running'], 'impo_imports' => ['running'],
-        'market_changes' => ['running', 'undoing'], 'bakplus_runs' => ['running'], 'tplx_jobs' => ['running'], 'savex_jobs' => ['running'],
+        'market_changes' => ['running', 'undoing'], 'bakplus_runs' => ['running'], 'tplx_jobs' => ['running'], 'savex_jobs' => ['running'], 'factorio_changes' => ['running'],
     ];
 
     public function __construct(private ReadsServerState $state) {}
@@ -50,6 +50,7 @@ final readonly class Plan
             'variables' => Variables::form($egg, $game),
             'same' => Offers::same($server->egg, $egg),
             'memory' => $game->memory,
+            'install' => $game->install,
         ];
     }
 
@@ -132,6 +133,10 @@ final readonly class Plan
         if ($server->status !== null || Change::runningOn($server) !== null || self::busy($server) || self::scheduled($server)) {
             $stops[] = 'busy';
         }
+        $wait = Change::waits($server);
+        if ($wait !== null) {
+            $stops[] = 'wait';
+        }
         $day = Rules::perDay($server);
         if ($day > 0 && Change::today($server) >= $day) {
             $stops[] = 'today';
@@ -180,6 +185,7 @@ final readonly class Plan
             // For the sentence about the number of a day.
             'per_day' => $day,
             'again' => Change::again($server, $day),
+            'wait' => $wait,
             'needs' => $needs,
             'rights' => array_values(array_filter($needs, fn (string $right): bool => ! $may($right))),
         ];

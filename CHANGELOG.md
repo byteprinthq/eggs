@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- A waiting time between two changes of a server, set by the owner of the panel
+- For each game: the install script of the egg always runs, never runs, or the person who changes the game decides. Games that are there keep running it
+- Groups can be kept apart: a server then only changes to games of the group of its own game
+- Switch Game leaves the folder .factorio where it is, and waits while Factorio is at work on a server
+- An archive of the whole server works when Trash is installed too; it was refused before
+
 ## 1.0.4
 
 - A change of game waits while Templates or Saves are at work on the server

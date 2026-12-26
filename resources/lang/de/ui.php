@@ -76,6 +76,9 @@ return [
         'disk_unknown' => 'noch nicht bekannt',
         'schedules_text_one' => ':count Zeitplan läuft weiter. Sieh nach, ob er zum neuen Spiel passt.',
         'schedules_text' => ':count Zeitpläne laufen weiter. Sieh nach, ob sie zum neuen Spiel passen.',
+        'install' => 'Installationsskript ausführen',
+        'install_about' => 'Holt die Dateien des Spiels. Lass es an, außer du weißt, dass das Spiel ohne auskommt.',
+        'no_install' => 'Das Installationsskript läuft nicht: Der Server beginnt mit einem leeren Ordner.',
     ],
     'files' => [
         'title' => 'Dateien, Welten und Spielstände von :name',
@@ -202,6 +205,7 @@ return [
         'picture_type' => 'Nur Bilder als PNG, JPEG oder WebP bis 5 MB.',
         'picture_size' => 'Nimm ein Bild mit mindestens 80 mal 45 Pixeln und höchstens 12 Megapixeln.',
         'picture_bad' => 'Dieses Bild ließ sich nicht lesen.',
+        'wait' => 'Das Spiel wurde vor Kurzem gewechselt. Der nächste Wechsel geht ab :when.',
     ],
     'found' => [
         'title' => 'Dateien dieses Spiels wurden geändert, während es wartete',
@@ -343,6 +347,11 @@ return [
         'only' => 'Nur für Server mit',
         'only_help' => 'Es zählt das Egg, mit dem ein Server kam, und das jetzige. Leer: von überall.',
         'save' => 'Speichern',
+        'install' => 'Installationsskript beim Wechsel zu diesem Spiel',
+        'install_help' => 'Ohne es bleibt der Serverordner bei einem neuen Spiel leer, außer das Spiel holt seine Dateien beim Start selbst.',
+        'install_always' => 'Läuft immer',
+        'install_never' => 'Läuft nie',
+        'install_person' => 'Die Person entscheidet',
     ],
     'wrong' => [
         'number' => 'Eine ganze Zahl von 0 bis :max.',
