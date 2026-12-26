@@ -19,10 +19,15 @@ final readonly class Plan
 {
     private const int MB = 1024 * 1024;
 
-    /** Where they write down what they do, and the words for work that is going on. */
+    /**
+     * The tables of our other extensions that move files of a server or start and stop it: whose they are and what they call a job that
+     * is at work. Factorio calls the column "state" (running, done, failed, undone, halted: only running is at work) and notes the last
+     * sign of life in "beat", as a number of seconds.
+     */
     private const array OTHERS = [
-        'versions_changes' => ['running'], 'worldx_jobs' => ['running'], 'rusttools_wipes' => ['running'], 'impo_imports' => ['running'],
-        'market_changes' => ['running', 'undoing'], 'bakplus_runs' => ['running'], 'tplx_jobs' => ['running'], 'savex_jobs' => ['running'], 'factorio_changes' => ['running'],
+        'versions_changes' => ['versions', ['running']], 'worldx_jobs' => ['worlds', ['running']], 'rusttools_wipes' => ['rusttools', ['running']],
+        'impo_imports' => ['importer', ['running']], 'market_changes' => ['market', ['running', 'undoing']], 'bakplus_runs' => ['backups-plus', ['running']],
+        'tplx_jobs' => ['templates', ['running']], 'savex_jobs' => ['saves', ['running']], 'factorio_changes' => ['factorio', ['running'], 'state', 'beat'],
     ];
 
     public function __construct(private ReadsServerState $state) {}
@@ -241,16 +246,43 @@ final readonly class Plan
         return Schedule::query()->where('server_id', $server->id)->where('is_processing', true)->where('updated_at', '>', now()->subHours(3))->exists();
     }
 
-    /** Other extensions of ours that move files of a server or start and stop it. The two must not meet. */
+    /**
+     * Other extensions of ours that move files of a server or start and stop it. The two must not meet. Each is asked on its own: a
+     * table of theirs that is not what it was must never stop a change of game, only that one cannot be asked then.
+     */
     private static function elsewhere(Server $server): bool
     {
-        foreach (self::OTHERS as $table => $states) {
-            if (Schema::hasTable($table) && DB::table($table)->where($table === 'bakplus_runs' ? ['uuid' => $server->uuid] : ['server_id' => $server->id])
-                ->whereIn('status', $states)->where('updated_at', '>', now()->subHours(3))->exists()) {
-                return true;
+        foreach (self::OTHERS as $table => $other) {
+            [$extension, $states] = $other;
+            $state = $other[2] ?? 'status';
+            $sign = $other[3] ?? 'updated_at';
+            try {
+                if (! Schema::hasTable($table)) {
+                    // Without that extension this is how it should be.
+                    if (is_dir(base_path("extensions/$extension"))) {
+                        self::cannotAsk($table, 'the table is not there');
+                    }
+
+                    continue;
+                }
+                // One that never ended does not count for ever.
+                if (DB::table($table)->where($table === 'bakplus_runs' ? ['uuid' => $server->uuid] : ['server_id' => $server->id])
+                    ->whereIn($state, $states)->where($sign, '>', $sign === 'beat' ? time() - 3 * 3600 : now()->subHours(3))->exists()) {
+                    return true;
+                }
+            } catch (\Throwable $problem) {
+                self::cannotAsk($table, $problem->getMessage());
             }
         }
 
         return false;
+    }
+
+    /** Said in the panel's log once a day, not at every look. */
+    private static function cannotAsk(string $table, string $why): void
+    {
+        if (Cache::add("eggsx:cannot-ask:$table", true, 86400)) {
+            Log::warning("Switch Game cannot ask whether another extension is at work on a server: $table.", ['why' => $why]);
+        }
     }
 }

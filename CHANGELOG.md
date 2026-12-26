@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- On a panel with Factorio installed every change of game was answered with an error; it works again
+
 ## 1.1.0
 
 - A waiting time between two changes of a server, set by the owner of the panel
