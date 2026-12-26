@@ -5,6 +5,7 @@ import { api, fieldsOf, stopOf, type Files, type Plan, type Target, type Variabl
 import { Picture } from './Drawing';
 import { Choice, Field, Quiet, Trouble, Waiting } from './parts';
 import { clock, listed, megabytes, size, useWords } from './words';
+import { mark } from './mark';
 
 interface Props {
     target: Target;
@@ -48,7 +49,7 @@ export function Summary({ target, server, onClose, onStarted }: Props) {
 
     return (
         <Dialog open onClose={busy ? () => undefined : onClose} title={data ? t(back ? 'plan.back' : 'plan.title', { name: data.to.name }) : t('plan.looking')}>
-            <div dir={dir} className='eggsx-dialog'>
+            <div ref={mark} dir={dir} className='eggsx-dialog'>
                 {plan.error ? (
                     <Trouble text={problem(plan.error)} again={() => void plan.refetch()} />
                 ) : !data ? (

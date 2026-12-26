@@ -38,7 +38,8 @@ final class SwitchGameProvider extends ExtensionProvider
         if (OwnRoutes::needed($this->id())) {
             $this->registerApiRoutes();
         }
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->call(Work::wake(...))->everyMinute()->name('eggs:wake')->withoutOverlapping(5));
+        // Only when something lost its worker: a panel where nothing is being changed runs nothing.
+        $this->registerSchedule(fn (Schedule $schedule) => $schedule->call(Work::wake(...))->everyMinute()->name('eggs:wake')->withoutOverlapping(5)->when(Work::lost(...)));
 
         // After every other extension has started, so that ours stands in front: one that moves deleted files into a trash would take the folder along.
         $this->app->booted(function (): void {

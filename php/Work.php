@@ -57,6 +57,13 @@ final class Work implements ShouldQueue
     }
 
     /** Every minute: a change whose step got lost goes on, and what was to be deleted while a node was away is deleted. */
+    /** Asked before anything runs: did a change or a removal lose its worker? */
+    public static function lost(): bool
+    {
+        return (bool) rescue(fn (): bool => Change::query()->where('status', 'running')->where('updated_at', '<', now()->subMinutes(2))->exists()
+            || Kept::query()->where('state', 'leaving')->where('updated_at', '<', now()->subMinutes(5))->exists(), false, false);
+    }
+
     public static function wake(): void
     {
         // While something is put back, the pauses for a node that is away are up to five minutes long; on the way there they are one minute at most.

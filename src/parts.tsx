@@ -1,6 +1,7 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { Button, Dialog, Spinner, cn } from '@pterodactyl/sdk';
 import { useWords } from './words';
+import { mark } from './mark';
 
 export function Trouble({ text, again }: { text: string; again: () => void }) {
     const { t } = useWords();
@@ -67,7 +68,7 @@ export function Field({ label, help, error, children }: { label: string; help?: 
     const id = useId();
     const said = error ?? help;
     return (
-        <div className='eggsx-field eggsx:min-w-0'>
+        <div className='eggsx-field eggsx:min-w-0' data-wrong={error ? '' : undefined}>
             <label htmlFor={id} className='eggsx:mb-1.5 eggsx:block eggsx:text-sm eggsx:font-medium'>
                 {label}
             </label>
@@ -97,7 +98,7 @@ export function Ask({ title, text, yes, busy, error, danger = true, onYes, onClo
     const { t, dir } = useWords();
     return (
         <Dialog open onClose={busy ? () => undefined : onClose} title={title}>
-            <div dir={dir} className='eggsx-dialog eggsx-ask'>
+            <div ref={mark} dir={dir} className='eggsx-dialog eggsx-ask'>
                 <div>{text}</div>
                 {error && (
                     <p role='alert' className='eggsx-error eggsx:mt-3 eggsx:text-sm'>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- A change of game is no longer answered with an error when another extension cannot be asked whether it is at work
+- A change of game leaves the folder .files-uploads where it is, where Files keeps uploads that are not finished
+- A change of game also waits while Market still reads or waits and while a job of Backups Plus waits, and when the question whether another extension is at work cannot be answered
+- Lighter: the looks of its dialogs no longer make the browser work through the whole page after every small change
+- Quieter in the background: nothing runs on the schedule of the panel while no change of game waits to be picked up again
+
 ## 1.1.1
 
 - On a panel with Factorio installed every change of game was answered with an error; it works again

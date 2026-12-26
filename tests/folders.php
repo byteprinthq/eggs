@@ -11,7 +11,7 @@ require __DIR__.'/stand.php';
 
 $server = isset($argv[1]) ? Server::query()->where('name', $argv[1])->firstOrFail() : Server::query()->orderBy('id')->firstOrFail();
 $files = new ServerFiles($server);
-$theirs = ['.appsx', '.arktools', '.cfxtools', '.saves', '.zomboidtools'];
+$theirs = ['.appsx', '.arktools', '.cfxtools', '.files-uploads', '.saves', '.zomboidtools'];
 $there = $files->in('/');
 $made = array_values(array_diff([...$theirs, 'wire-game'], $there));
 try {

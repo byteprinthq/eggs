@@ -74,7 +74,7 @@ summary.eggsx-link::-webkit-details-marker { display: none; }
 .eggsx-rise { animation: eggsx-rise 180ms ease-out; }
 @keyframes eggsx-rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
-    :is(.eggsx-root, .eggsx-root *, [data-ui='dialog']:has(.eggsx-dialog) *) { transition: none !important; }
+    :is(.eggsx-root, .eggsx-root *, [role='dialog'][data-eggs] *) { transition: none !important; }
     .eggsx-rise { animation: none; }
     .eggsx-choice, .eggsx-dot, .eggsx-kind, .eggsx-tab, .eggsx-link, .eggsx-bar > span { transition: none; }
     .eggsx-choice:active:not(.eggsx-choice-off), .eggsx-kind:active { transform: none; }
@@ -86,26 +86,26 @@ summary.eggsx-link::-webkit-details-marker { display: none; }
 
 /* Words as they are written: the panel sets its buttons, labels and card titles in capitals. */
 .eggsx-root :is(button, a, label, h2, h3, [data-part], legend),
-[data-ui='dialog']:has(.eggsx-dialog) :is(button, label, [data-part]) { text-transform: none !important; letter-spacing: normal !important; }
+[role='dialog'][data-eggs], [role='dialog'][data-eggs] :is(button, label, [data-part]) { text-transform: none !important; letter-spacing: normal !important; }
 
 /* The close sign stands by itself, without a tile. It has the colour of the dialog, so that what scrolls below does not shine through. */
-[data-ui='dialog']:has(.eggsx-dialog) [data-part='close'] button {
+[role='dialog'][data-eggs] [data-part='close'] button {
     min-width: 2.5rem; min-height: 2.5rem; border-color: transparent !important; background: var(--card) !important; box-shadow: none !important; color: var(--muted-foreground); transition: color 140ms;
 }
-[data-ui='dialog']:has(.eggsx-dialog) [data-part='close'] button:hover { color: var(--foreground); }
+[role='dialog'][data-eggs] [data-part='close'] button:hover { color: var(--foreground); }
 
 /* The title stays at the top with the close sign, and what scrolls goes below both. */
 [data-ui='dialog'][data-part='body']:has(.eggsx-dialog) { padding-top: 0; scroll-padding-top: 5.5rem; }
 [data-ui='dialog'][data-part='content']:has(> .eggsx-dialog) { align-self: flex-start; }
-[data-ui='dialog'][data-part='body']:has(.eggsx-dialog) ~ [data-part='close'] { z-index: 2; }
+[role='dialog'][data-eggs] [data-part='body'] ~ [data-part='close'] { z-index: 2; }
 [data-ui='dialog'][data-part='header']:has(+ .eggsx-dialog) { position: sticky; top: 0; z-index: 1; margin-inline: -4px; padding: 1.5rem 4px 0; background: var(--card); }
-[data-ui='dialog'][data-part='header']:has(+ .eggsx-dialog) [data-part='title'] { padding-inline-end: 2.75rem; overflow-wrap: anywhere; }
-.eggsx-field:has(> .eggsx-error) :is(input, textarea) { border-color: var(--destructive); }
+[role='dialog'][data-eggs] [data-part='header'] [data-part='title'] { padding-inline-end: 2.75rem; overflow-wrap: anywhere; }
+.eggsx-field[data-wrong] :is(input, textarea) { border-color: var(--destructive); }
 
 /* The panel lays its dialogs and fields out from left to right. Around Arabic words they run the other way. */
-[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']), .eggsx-root[dir='rtl'] { direction: rtl; text-align: right; }
-[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) :is([data-part='content'], [data-part='heading'], [data-part='title'], .eggsx-dialog) { text-align: right; }
-[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) [data-part='title'] { padding-inline: 0 2.75rem; }
-[data-ui='dialog']:has(.eggsx-dialog[dir='rtl']) [data-part='close'] { right: auto; left: 0; }
+[role='dialog'][data-eggs][data-eggs='rtl'], .eggsx-root[dir='rtl'] { direction: rtl; text-align: right; }
+[role='dialog'][data-eggs][data-eggs='rtl'] :is([data-part='content'], [data-part='heading'], [data-part='title'], .eggsx-dialog) { text-align: right; }
+[role='dialog'][data-eggs][data-eggs='rtl'] [data-part='title'] { padding-inline: 0 2.75rem; }
+[role='dialog'][data-eggs][data-eggs='rtl'] [data-part='close'] { right: auto; left: 0; }
 :is(.eggsx-root, .eggsx-dialog)[dir='rtl'] [data-ui='select'][data-part='trigger'] { right: auto; left: 0; }
 :is(.eggsx-root, .eggsx-dialog)[dir='rtl'] [data-ui='select'][data-part='input'] { padding-inline: 0.75rem 2.5rem; }

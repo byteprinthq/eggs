@@ -6,6 +6,7 @@ namespace SwitchGame;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Pterodactyl\Contracts\Servers\ReadsServerState;
 use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
@@ -26,7 +27,7 @@ final readonly class Plan
      */
     private const array OTHERS = [
         'versions_changes' => ['versions', ['running']], 'worldx_jobs' => ['worlds', ['running']], 'rusttools_wipes' => ['rusttools', ['running']],
-        'impo_imports' => ['importer', ['running']], 'market_changes' => ['market', ['running', 'undoing']], 'bakplus_runs' => ['backups-plus', ['running']],
+        'impo_imports' => ['importer', ['running']], 'market_changes' => ['market', ['reading', 'waiting', 'running', 'undoing']], 'bakplus_runs' => ['backups-plus', ['waiting', 'running']],
         'tplx_jobs' => ['templates', ['running']], 'savex_jobs' => ['saves', ['running']], 'factorio_changes' => ['factorio', ['running'], 'state', 'beat'],
     ];
 
@@ -248,7 +249,8 @@ final readonly class Plan
 
     /**
      * Other extensions of ours that move files of a server or start and stop it. The two must not meet. Each is asked on its own: a
-     * table of theirs that is not what it was must never stop a change of game, only that one cannot be asked then.
+     * table of theirs that is not what it was must never stop a change of game, only that one cannot be asked then. A question that
+     * fails on a table that is as expected counts as busy: nobody knows then, and a change writes.
      */
     private static function elsewhere(Server $server): bool
     {
@@ -265,13 +267,22 @@ final readonly class Plan
 
                     continue;
                 }
+                $by = $table === 'bakplus_runs' ? 'uuid' : 'server_id';
+                if (! Schema::hasColumns($table, [$by, $state, $sign])) {
+                    self::cannotAsk($table, 'its columns are not as expected');
+
+                    continue;
+                }
                 // One that never ended does not count for ever.
-                if (DB::table($table)->where($table === 'bakplus_runs' ? ['uuid' => $server->uuid] : ['server_id' => $server->id])
+                if (DB::table($table)->where($by, $by === 'uuid' ? $server->uuid : $server->id)
                     ->whereIn($state, $states)->where($sign, '>', $sign === 'beat' ? time() - 3 * 3600 : now()->subHours(3))->exists()) {
                     return true;
                 }
             } catch (\Throwable $problem) {
+                // A lock, a time limit, a lost line.
                 self::cannotAsk($table, $problem->getMessage());
+
+                return true;
             }
         }
 

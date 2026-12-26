@@ -81,6 +81,30 @@ foreach ($others as $table => $other) {
     DB::table($table)->delete();
 }
 
+// What waits or still reads is at work too, not only what runs.
+foreach ([['market_changes', 'server_id', 'reading'], ['market_changes', 'server_id', 'waiting'], ['bakplus_runs', 'uuid', 'waiting']] as [$table, $by, $value]) {
+    $row = [];
+    foreach (Schema::getColumns($table) as $column) {
+        if (! $column['nullable'] && $column['default'] === null && ! $column['auto_increment']) {
+            $row[$column['name']] = preg_match('/int|numeric|float|double|decimal/i', $column['type_name']) ? 0 : (preg_match('/date|time/i', $column['type_name']) ? now() : '{}');
+        }
+    }
+    DB::table($table)->delete();
+    DB::table($table)->insert([$by => $by === 'uuid' ? $server->uuid : 1, 'status' => $value, 'updated_at' => now()] + $row);
+    $is("$table: $value holds the change up", true, $ask());
+    DB::table($table)->delete();
+}
+
+// A question that fails on a table that is as expected: nobody knows, so it counts as busy.
+$fail = true;
+DB::connection('look')->listen(function ($query) use (&$fail): void {
+    if ($fail && str_starts_with($query->sql, 'select exists') && str_contains($query->sql, 'versions_changes')) {
+        throw new RuntimeException('a lock');
+    }
+});
+$is('a question that fails counts as busy', true, $ask());
+$fail = false;
+
 // Tables that are not what they were: only that one cannot be asked, and the others still hold the change up.
 Schema::drop('factorio_changes');
 Schema::create('factorio_changes', fn (Blueprint $table) => $table->increments('id'));

@@ -7,6 +7,7 @@ import { ago, day, exactly, listed, megabytes, size, useWords } from '../words';
 import { GAMES, admin, type AdminData, type AdminGame } from './api';
 import { GameForm } from './GameForm';
 import { useAddress } from '../step';
+import { mark } from '../mark';
 
 export default function Main() {
     const { t, dir } = useWords();
@@ -145,7 +146,7 @@ function Add({ data, onClose, onDone }: { data: AdminData; onClose: () => void; 
     const left = data.eggs.filter((egg) => !egg.offered);
     return (
         <Dialog open onClose={onClose} title={t('admin.add')}>
-            <div dir={dir} className='eggsx-dialog'>
+            <div ref={mark} dir={dir} className='eggsx-dialog'>
                 <Field label={t('admin.eggs')} help={t('admin.eggs_help')} error={pressed && !eggs.length ? t('wrong.eggs') : undefined}>
                     {(id, said) => <Select id={id} multiple aria-describedby={said} value={eggs} options={left.map((egg) => ({ value: egg.id, label: egg.name }))} emptyMessage={t('admin.eggs_none')} onChange={(all) => setEggs(all.map(Number))} />}
                 </Field>

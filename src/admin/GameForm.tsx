@@ -6,6 +6,7 @@ import { Picture, scenes } from '../Drawing';
 import { Ask, Field, Quiet } from '../parts';
 import { listed, useWords } from '../words';
 import { admin, type AdminData, type AdminGame, type Draft, type PortNeed } from './api';
+import { mark } from '../mark';
 
 interface Props {
     game: AdminGame;
@@ -67,7 +68,7 @@ export function GameForm({ game, data, onClose, onChange, onRemoved }: Props) {
         return <Ask title={t('admin.remove_ask', { name: game.called })} text={t('admin.remove_text')} yes={t('admin.remove')} busy={remove.isPending} error={remove.error ? problem(remove.error) : null} onYes={() => remove.mutate()} onClose={() => setAsking(false)} />;
     return (
         <Dialog open onClose={save.isPending ? () => undefined : onClose} title={game.called} preventExternalClose={touched}>
-            <div dir={dir} className='eggsx-dialog eggsx-form eggsx:flex eggsx:flex-col eggsx:gap-6'>
+            <div ref={mark} dir={dir} className='eggsx-dialog eggsx-form eggsx:flex eggsx:flex-col eggsx:gap-6'>
                 <Switch checked={draft.shown} onChange={(on) => set({ shown: on })} label={t('form.shown')} description={game.missing.length ? t('admin.missing', { names: listed(game.missing, locale) }) : t('form.shown_help')} controlPosition='end' />
 
                 <section className='eggsx:flex eggsx:flex-col eggsx:gap-4'>
